@@ -1,12 +1,16 @@
-import React from 'react'
+import { Routes, Route } from "react-router-dom";
+import Sidebar from "./components/Sidebar";
 
-import Sidebar from "./components/Sidebar.jsx";
-function App() {
+export default function App() {
   return (
-    <div>
+    <div className="flex min-h-screen">
       <Sidebar />
-    </div>
-  )
-}
+      <main className="min-w-0 flex-1 p-8 md:px-16 md:py-28">
+        <Routes>
+          <Route path="/" element={<h1 className="text-4xl font-bold">My books</h1>} />
 
-export default App
+        </Routes>
+      </main>
+    </div>
+  );
+}
